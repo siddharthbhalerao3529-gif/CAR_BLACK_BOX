@@ -1,0 +1,68 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"12 dashboard.c
+[; ;dashboard.c: 12:     if (state != dash_board)
+[c E2 0 1 2 3 4 5 .. ]
+[n E2 . dash_board menu view_log clear_log set_log download_log  ]
+"6 ./dashboard.h
+[; ;./dashboard.h: 6: extern state_t state;
+[v _state `E2 ~T0 @X0 0 e ]
+"29 ./clcd.h
+[; ;./clcd.h: 29: void clcd_print(const unsigned char *data, unsigned char addr);
+[v _clcd_print `(v ~T0 @X0 0 ef2`*Cuc`uc ]
+"5 dashboard.c
+[; ;dashboard.c: 5: extern char time_str[9];
+[v _time_str `uc ~T0 @X0 -> 0 `x e ]
+"8
+[; ;dashboard.c: 8: extern char *gear_option[];
+[v _gear_option `*uc ~T0 @X0 -> 0 `x e ]
+"6
+[; ;dashboard.c: 6: extern unsigned int gear_pos;
+[v _gear_pos `ui ~T0 @X0 0 e ]
+"7
+[; ;dashboard.c: 7: extern unsigned int speed;
+[v _speed `ui ~T0 @X0 0 e ]
+"30 ./clcd.h
+[; ;./clcd.h: 30: void clcd_putch(const unsigned char data, unsigned char addr);
+[v _clcd_putch `(v ~T0 @X0 0 ef2`Cuc`uc ]
+"10 dashboard.c
+[; ;dashboard.c: 10: void dash_board_disp()
+[v _dash_board_disp `(v ~T0 @X0 1 ef ]
+"11
+[; ;dashboard.c: 11: {
+{
+[e :U _dash_board_disp ]
+[f ]
+"12
+[; ;dashboard.c: 12:     if (state != dash_board)
+[e $ ! != -> _state `ui -> . `E2 0 `ui 2  ]
+"13
+[; ;dashboard.c: 13:         return;
+[e $UE 1  ]
+[e :U 2 ]
+"15
+[; ;dashboard.c: 15:     clcd_print("TIME     GEAR SPD", (0x80 + (0)));
+[e ( _clcd_print (2 , :s 1C -> + -> 128 `i -> 0 `i `uc ]
+"18
+[; ;dashboard.c: 18:     clcd_print(time_str, (0xC0 + (0)));
+[e ( _clcd_print (2 , -> &U _time_str `*Cuc -> + -> 192 `i -> 0 `i `uc ]
+"21
+[; ;dashboard.c: 21:     clcd_print(gear_option[gear_pos], (0xC0 + (9)));
+[e ( _clcd_print (2 , -> *U + &U _gear_option * -> _gear_pos `ux -> -> # *U &U _gear_option `ui `ux `*Cuc -> + -> 192 `i -> 9 `i `uc ]
+"24
+[; ;dashboard.c: 24:     if (speed > 99)
+[e $ ! > _speed -> -> 99 `i `ui 3  ]
+"25
+[; ;dashboard.c: 25:         speed = 99;
+[e = _speed -> -> 99 `i `ui ]
+[e :U 3 ]
+"27
+[; ;dashboard.c: 27:     clcd_putch((speed / 10) + '0', (0xC0 + (14)));
+[e ( _clcd_putch (2 , -> + / _speed -> -> 10 `i `ui -> 48 `ui `uc -> + -> 192 `i -> 14 `i `uc ]
+"28
+[; ;dashboard.c: 28:     clcd_putch((speed % 10) + '0', (0xC0 + (15)));
+[e ( _clcd_putch (2 , -> + % _speed -> -> 10 `i `ui -> 48 `ui `uc -> + -> 192 `i -> 15 `i `uc ]
+"29
+[; ;dashboard.c: 29: }
+[e :UE 1 ]
+}
+[a 1C 84 73 77 69 32 32 32 32 32 71 69 65 82 32 83 80 68 0 ]

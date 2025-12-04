@@ -1,0 +1,224 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"15 Menu.c
+[; ;Menu.c: 15:     if (state != menu)
+[c E2 0 1 2 3 4 5 .. ]
+[n E2 . dash_board menu view_log clear_log set_log download_log  ]
+"8 ./Menu.h
+[; ;./Menu.h: 8: extern state_t state;
+[v _state `E2 ~T0 @X0 0 e ]
+"18 ./mkp.h
+[; ;./mkp.h: 18: unsigned char read_matrix_keypad(unsigned char);
+[v _read_matrix_keypad `(uc ~T0 @X0 0 ef1`uc ]
+"32 ./clcd.h
+[; ;./clcd.h: 32: void clcd_clear(void) ;
+[v _clcd_clear `(v ~T0 @X0 0 ef ]
+"29
+[; ;./clcd.h: 29: void clcd_print(const unsigned char *data, unsigned char addr);
+[v _clcd_print `(v ~T0 @X0 0 ef2`*Cuc`uc ]
+"11 Menu.c
+[; ;Menu.c: 11: extern char *menu_option[];
+[v _menu_option `*uc ~T0 @X0 -> 0 `x e ]
+"6 Menu.c
+[; ;Menu.c: 6: unsigned char key_menu = 0;
+[v _key_menu `uc ~T0 @X0 1 e ]
+[i _key_menu
+-> -> 0 `i `uc
+]
+"7
+[; ;Menu.c: 7: unsigned int pointer = 0;
+[v _pointer `ui ~T0 @X0 1 e ]
+[i _pointer
+-> -> 0 `i `ui
+]
+"8
+[; ;Menu.c: 8: unsigned int count = 0;
+[v _count `ui ~T0 @X0 1 e ]
+[i _count
+-> -> 0 `i `ui
+]
+"13
+[; ;Menu.c: 13: void menu_opt_disp(void)
+[v _menu_opt_disp `(v ~T0 @X0 1 ef ]
+"14
+[; ;Menu.c: 14: {
+{
+[e :U _menu_opt_disp ]
+[f ]
+"15
+[; ;Menu.c: 15:     if (state != menu)
+[e $ ! != -> _state `ui -> . `E2 1 `ui 2  ]
+"16
+[; ;Menu.c: 16:     {
+{
+"17
+[; ;Menu.c: 17:         count = 0;
+[e = _count -> -> 0 `i `ui ]
+"18
+[; ;Menu.c: 18:         return;
+[e $UE 1  ]
+"19
+[; ;Menu.c: 19:     }
+}
+[e :U 2 ]
+"21
+[; ;Menu.c: 21:     key_menu = read_matrix_keypad(1);
+[e = _key_menu ( _read_matrix_keypad (1 -> -> 1 `i `uc ]
+"24
+[; ;Menu.c: 24:     if (key_menu == 1 && count > 0)
+[e $ ! && == -> _key_menu `i -> 1 `i > _count -> -> 0 `i `ui 3  ]
+"25
+[; ;Menu.c: 25:     {
+{
+"26
+[; ;Menu.c: 26:         count--;
+[e -- _count -> -> 1 `i `ui ]
+"27
+[; ;Menu.c: 27:     }
+}
+[e $U 4  ]
+"28
+[; ;Menu.c: 28:     else if (key_menu == 2 && count < 4 - 1)
+[e :U 3 ]
+[e $ ! && == -> _key_menu `i -> 2 `i < _count -> - -> 4 `i -> 1 `i `ui 5  ]
+"29
+[; ;Menu.c: 29:     {
+{
+"30
+[; ;Menu.c: 30:         count++;
+[e ++ _count -> -> 1 `i `ui ]
+"31
+[; ;Menu.c: 31:     }
+}
+[e $U 6  ]
+"32
+[; ;Menu.c: 32:     else if (key_menu == 12)
+[e :U 5 ]
+[e $ ! == -> _key_menu `i -> 12 `i 7  ]
+"33
+[; ;Menu.c: 33:     {
+{
+"34
+[; ;Menu.c: 34:         state = dash_board;
+[e = _state . `E2 0 ]
+"35
+[; ;Menu.c: 35:         count = 0;
+[e = _count -> -> 0 `i `ui ]
+"36
+[; ;Menu.c: 36:         clcd_clear();
+[e ( _clcd_clear ..  ]
+"37
+[; ;Menu.c: 37:         return;
+[e $UE 1  ]
+"38
+[; ;Menu.c: 38:     }
+}
+[e $U 8  ]
+"39
+[; ;Menu.c: 39:     else if (key_menu == 11)
+[e :U 7 ]
+[e $ ! == -> _key_menu `i -> 11 `i 9  ]
+"40
+[; ;Menu.c: 40:     {
+{
+"41
+[; ;Menu.c: 41:         clcd_clear();
+[e ( _clcd_clear ..  ]
+"43
+[; ;Menu.c: 43:         switch (count)
+[e $U 11  ]
+"44
+[; ;Menu.c: 44:         {
+{
+"45
+[; ;Menu.c: 45:             case 0:
+[e :U 12 ]
+"46
+[; ;Menu.c: 46:                 state = view_log;
+[e = _state . `E2 2 ]
+"47
+[; ;Menu.c: 47:                 break;
+[e $U 10  ]
+"48
+[; ;Menu.c: 48:             case 1:
+[e :U 13 ]
+"49
+[; ;Menu.c: 49:                 state = set_log;
+[e = _state . `E2 4 ]
+"50
+[; ;Menu.c: 50:                 break;
+[e $U 10  ]
+"51
+[; ;Menu.c: 51:             case 2:
+[e :U 14 ]
+"52
+[; ;Menu.c: 52:                 state = clear_log;
+[e = _state . `E2 3 ]
+"53
+[; ;Menu.c: 53:                 break;
+[e $U 10  ]
+"54
+[; ;Menu.c: 54:             case 3:
+[e :U 15 ]
+"55
+[; ;Menu.c: 55:                 state = download_log;
+[e = _state . `E2 5 ]
+"56
+[; ;Menu.c: 56:                 break;
+[e $U 10  ]
+"57
+[; ;Menu.c: 57:         }
+}
+[e $U 10  ]
+[e :U 11 ]
+[e [\ _count , $ -> -> 0 `i `ui 12
+ , $ -> -> 1 `i `ui 13
+ , $ -> -> 2 `i `ui 14
+ , $ -> -> 3 `i `ui 15
+ 10 ]
+[e :U 10 ]
+"59
+[; ;Menu.c: 59:         pointer = 0;
+[e = _pointer -> -> 0 `i `ui ]
+"60
+[; ;Menu.c: 60:         return;
+[e $UE 1  ]
+"61
+[; ;Menu.c: 61:     }
+}
+[e :U 9 ]
+[e :U 8 ]
+[e :U 6 ]
+[e :U 4 ]
+"63
+[; ;Menu.c: 63:     clcd_clear();
+[e ( _clcd_clear ..  ]
+"66
+[; ;Menu.c: 66:     unsigned char top_index = (count == 4 - 1) ? count - 1 : count;
+[v _top_index `uc ~T0 @X0 1 a ]
+[e = _top_index -> ? == _count -> - -> 4 `i -> 1 `i `ui : - _count -> -> 1 `i `ui _count `uc ]
+"68
+[; ;Menu.c: 68:     clcd_print(menu_option[top_index], (0x80 + (2)));
+[e ( _clcd_print (2 , -> *U + &U _menu_option * -> _top_index `ux -> -> # *U &U _menu_option `ui `ux `*Cuc -> + -> 128 `i -> 2 `i `uc ]
+"69
+[; ;Menu.c: 69:     clcd_print(menu_option[top_index + 1], (0xC0 + (2)));
+[e ( _clcd_print (2 , -> *U + &U _menu_option * -> -> + -> _top_index `i -> 1 `i `ui `ux -> -> # *U &U _menu_option `ui `ux `*Cuc -> + -> 192 `i -> 2 `i `uc ]
+"72
+[; ;Menu.c: 72:     if (count == top_index)
+[e $ ! == _count -> _top_index `ui 16  ]
+"73
+[; ;Menu.c: 73:         clcd_print("->", (0x80 + (0)));
+[e ( _clcd_print (2 , :s 1C -> + -> 128 `i -> 0 `i `uc ]
+[e $U 17  ]
+"74
+[; ;Menu.c: 74:     else
+[e :U 16 ]
+"75
+[; ;Menu.c: 75:         clcd_print("->", (0xC0 + (0)));
+[e ( _clcd_print (2 , :s 2C -> + -> 192 `i -> 0 `i `uc ]
+[e :U 17 ]
+"76
+[; ;Menu.c: 76: }
+[e :UE 1 ]
+}
+[a 1C 45 62 0 ]
+[a 2C 45 62 0 ]
